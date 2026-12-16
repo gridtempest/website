@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self';">
+<meta name="referrer" content="no-referrer">
+<title>AI Acceptable Use Policy mapped to ISO/IEC 42001 (work sample) | Glen Fernandes</title>
+<meta name="description" content="A one-page AI acceptable use policy for a fictional UK SaaS company, mapped clause by clause to ISO/IEC 42001:2023, UK GDPR and ISO/IEC 27001:2022.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/doc.css">
+</head>
+<body>
+<div class="topbar"><a href="../../#projects">&larr; Glen Fernandes &middot; Portfolio</a><div class="actions"><button class="btn" onclick="window.print()">Print / save as PDF</button></div></div>
+<main>
+<div class="no-print">
+<p class="kicker">GRC work sample &middot; AI governance</p>
+<h1>AI Acceptable Use Policy</h1>
+<p class="lede">A one-page policy that tells staff exactly what they can and cannot do with AI tools, followed by a mapping that shows which ISO/IEC 42001 requirements each section meets.</p>
+<div class="notice"><strong>Fictional scenario.</strong> Northwind Cloud Services is an invented 40-person UK SaaS company, the same one used in my <a href="https://github.com/gridtempest/website/tree/main/projects/isms-implementation">ISMS implementation project</a>. The policy is a work sample, not legal advice.</div>
+</div>
+
+<!-- ============ THE ONE-PAGE POLICY ============ -->
+<article class="policy" id="policy">
+<h3>Northwind Cloud Services: AI Acceptable Use Policy</h3>
+<div class="pmeta">POL-AI-01 &middot; Version 1.0 &middot; Approved by the CEO, 1 April 2026 &middot; Owner: Head of Security &amp; Compliance &middot; Next review: April 2027 &middot; Classification: Internal</div>
+
+<p><strong>Purpose.</strong> AI tools help us work faster. This policy lets everyone use them confidently while protecting our customers' data, our code and the people our decisions affect. It applies to all employees, contractors and anyone using AI on Northwind's behalf, on any device.</p>
+
+<div class="cols">
+<div>
+<h4>1. Our principles</h4>
+<ul>
+<li><strong>A human owns every AI output.</strong> You are accountable for anything you use, send or ship, whether or not AI helped write it.</li>
+<li><strong>Data stays where it belongs.</strong> Customer and confidential data only goes into tools approved for that data.</li>
+<li><strong>Risk sets the level of control.</strong> The more an AI use can affect a person or a customer, the more checks it needs.</li>
+<li><strong>Plan for AI to be wrong.</strong> Never rely on an AI output without a way to check it or fall back.</li>
+</ul>
+
+<h4>2. Approved tools</h4>
+<p>Only tools on the <strong>AI Tool Register</strong> (intranet) may be used for work. To add a tool, raise a request with the Security team. It is assessed like any supplier, including whether it trains on our data.</p>
+
+<h4>3. What data can go where</h4>
+<table>
+<tr><th>Data</th><th>Approved enterprise AI</th><th>Public / personal AI</th></tr>
+<tr><td>Public</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Internal</td><td>Yes</td><td>No</td></tr>
+<tr><td>Confidential, source code</td><td>Yes, if the register allows it</td><td>No</td></tr>
+<tr><td>Customer data, personal data</td><td>Only for registered high-impact uses</td><td>Never</td></tr>
+<tr><td>Secrets, keys, passwords</td><td>Never</td><td>Never</td></tr>
+</table>
+</div>
+<div>
+<h4>4. You must</h4>
+<ul>
+<li>Check AI output for accuracy, bias and licensing before you use it.</li>
+<li>Get code that AI wrote peer reviewed like any other code.</li>
+<li>Tell people when content or a reply they receive was mainly produced by AI.</li>
+<li>Switch off &ldquo;use my data for training&rdquo; settings where a tool offers them.</li>
+</ul>
+
+<h4>5. You must not</h4>
+<ul>
+<li>Use AI to make or materially shape a decision about a person (hiring, performance, a customer's account) without an approved impact assessment and human review.</li>
+<li>Build or connect AI to our product or customer data without Security sign-off.</li>
+<li>Use AI to monitor or score colleagues' behaviour.</li>
+<li>Create deceptive content, or impersonate a real person.</li>
+</ul>
+
+<h4>6. High-impact AI</h4>
+<p>Any use that touches customer data, personal data or decisions about people needs an <strong>AI impact assessment</strong> and a <strong>named human owner</strong> who can override or switch it off, before it goes live.</p>
+
+<h4>7. Speak up</h4>
+<p>Report AI mistakes, data leaks or concerns to <strong>#ai-concerns</strong> or security@ (fictional). Data leaks are security incidents: report them within 1 hour. Concerns raised in good faith are never held against you.</p>
+
+<h4>8. Breaches and review</h4>
+<p>Breaking this policy may lead to disciplinary action. It is reviewed every year and after any significant AI incident or change in law.</p>
+</div>
+</div>
+</article>
+<!-- ============ END POLICY ============ -->
+
+<div class="page-break"></div>
+<h2 id="mapping">Mapping to ISO/IEC 42001:2023</h2>
+<p>ISO/IEC 42001 is the international standard for an AI management system (AIMS), built on the same structure as ISO/IEC 27001. An acceptable use policy is not the whole AIMS, but it is the document most staff will ever read, so it has to carry the requirements that apply to everyday use. The table shows where each section of the policy meets a requirement.</p>
+<div class="table-wrap"><table>
+<tr><th>Policy section</th><th>ISO/IEC 42001 clause or Annex A control</th><th>How the policy meets it</th><th>Also supports</th></tr>
+<tr><td>Header, Purpose</td><td>Clause 5.2 AI policy; A.2.2 AI policy</td><td>Approved by top management (CEO), states purpose, scope and commitments, classified and dated.</td><td>ISO 27001 cl. 5.2, A.5.1</td></tr>
+<tr><td>1. Principles</td><td>Clause 5.2(b) framework for AI objectives; A.9.3 Objectives for responsible use</td><td>Four principles act as the responsible-use objectives that later sections turn into rules.</td><td></td></tr>
+<tr><td>1. &ldquo;A human owns every AI output&rdquo;; 6. Named owner</td><td>A.3.2 AI roles and responsibilities</td><td>Accountability sits with the user for everyday use and with a named owner for high-impact systems.</td><td>EU AI Act Art. 14 human oversight (good practice for UK firms selling into the EU)</td></tr>
+<tr><td>2. Approved tools</td><td>A.4.2 Resource documentation; A.10.3 Suppliers</td><td>The AI Tool Register is the inventory of AI resources in use. New tools go through supplier assessment, including training-on-data terms.</td><td>ISO 27001 A.5.19, A.5.23</td></tr>
+<tr><td>3. What data can go where</td><td>A.7.2 Data for development and enhancement; A.7.3 Acquisition of data</td><td>Links AI use to Northwind's existing data classification so staff know which data can enter which tool.</td><td>UK GDPR Art. 5(1)(f), Art. 32; ISO 27001 A.5.12, A.5.14</td></tr>
+<tr><td>4. You must</td><td>A.9.2 Processes for responsible use; A.8.2 System documentation and information for users</td><td>Sets the minimum checks on output, code review and transparency with recipients.</td><td>ISO 27001 A.8.28 secure coding</td></tr>
+<tr><td>5. You must not</td><td>A.9.4 Intended use of the AI system; A.5.4 Assessing impact on individuals or groups</td><td>Defines uses outside the intended purpose, including decisions about people and monitoring of staff.</td><td>UK GDPR Art. 22 automated decisions; Equality Act 2010</td></tr>
+<tr><td>6. High-impact AI</td><td>Clause 6.1.4 AI system impact assessment; A.5.2 Impact assessment process; A.6.2.6 Operation and monitoring</td><td>Requires an impact assessment and an owner with override before go-live.</td><td>UK GDPR Art. 35 DPIA</td></tr>
+<tr><td>7. Speak up</td><td>A.3.3 Reporting of concerns; A.8.4 Communication of incidents</td><td>Named channel, a 1-hour deadline for data leaks, and protection for good-faith reporters.</td><td>ISO 27001 A.6.8, A.5.24</td></tr>
+<tr><td>8. Breaches and review</td><td>A.2.4 Review of the AI policy; Clause 7.3 Awareness</td><td>Annual and event-driven review; consequences make the policy enforceable.</td><td>ISO 27001 A.6.4 disciplinary process</td></tr>
+<tr><td>Whole policy</td><td>A.2.3 Alignment with other organisational policies</td><td>Reuses the existing data classification, supplier assessment, incident and disciplinary processes rather than creating parallel ones.</td><td>ISO 27001 A.5.10 acceptable use</td></tr>
+</table></div>
+
+<h3>Deliberately left out of a one-page policy</h3>
+<p>Some 42001 controls belong in procedures for the teams that build AI, not in a policy for every member of staff. These are covered by a separate AI development standard in a full AIMS: A.6.2.2 to A.6.2.8 (requirements, design, verification, deployment and event logs), A.7.4 to A.7.6 (data quality, provenance and preparation) and A.10.4 (customers).</p>
+
+<h2 id="design">Design notes</h2>
+<h3>Where the principles came from</h3>
+<p>The four principles are adapted from my position paper on IT and AI governance for off-Earth settlements, <em>Mother planet, child planets</em> (publishing in 2027). That paper proposes rules for when a regulator is out of reach and links are slow. The same ideas work in an ordinary company:</p>
+<div class="table-wrap"><table>
+<tr><th>Paper principle</th><th>Becomes, in this policy</th></tr>
+<tr><td>A human is accountable for every AI, on site</td><td>A human owns every AI output, and high-impact systems have a named owner who can override or switch them off.</td></tr>
+<tr><td>Data stays where it was born</td><td>Data stays where it belongs: customer data only goes into tools approved for it.</td></tr>
+<tr><td>Authority follows latency</td><td>Risk sets the level of control: higher-impact uses need more checks and sign-off.</td></tr>
+<tr><td>Assume disconnection</td><td>Plan for AI to be wrong: never rely on an output without a way to check it or fall back.</td></tr>
+</table></div>
+<h3>Choices I made, and why</h3>
+<ul>
+<li><strong>Allowed by default, with clear lines.</strong> Banning AI outright pushes use underground. A register of approved tools plus a simple data table is easier to follow and to audit.</li>
+<li><strong>A data table instead of paragraphs.</strong> Most AI incidents are data leaks into public tools. A one-glance table answers the question staff actually have.</li>
+<li><strong>Reuse what exists.</strong> New AI tools go through the existing supplier assessment (see the <a href="../supplier-security-assessment/">supplier assessment sample</a>, which caught a help desk tool training its AI on customer tickets). Leaks go through the existing incident process.</li>
+<li><strong>UK framing.</strong> The UK has no single AI law yet, so the policy leans on UK GDPR (Articles 22 and 35), the Equality Act and ICO guidance, and treats the EU AI Act as good practice for a company with EU customers.</li>
+</ul>
+
+<h3>How an auditor would test it</h3>
+<ul>
+<li>Is the policy approved, communicated and acknowledged? Sample staff acknowledgements (Clause 7.3).</li>
+<li>Does the AI Tool Register exist, and does every tool on it have a supplier assessment (A.4.2, A.10.3)?</li>
+<li>For a sample of high-impact uses, is there an impact assessment and a named owner (A.5.2, A.3.2)?</li>
+<li>Has anything been reported through the concerns channel, and was it handled (A.3.3)?</li>
+</ul>
+<p>The <a href="../iso27001-internal-audit/">internal audit pack</a> includes this test as checklist item A.5.10.</p>
+
+<h3>References</h3>
+<ul>
+<li><a href="https://www.iso.org/standard/42001" rel="noopener noreferrer">ISO/IEC 42001:2023 Information technology, Artificial intelligence, Management system</a></li>
+<li><a href="https://www.iso.org/standard/27001" rel="noopener noreferrer">ISO/IEC 27001:2022 Information security management systems</a></li>
+<li><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/" rel="noopener noreferrer">ICO, Guidance on AI and data protection</a></li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" rel="noopener noreferrer">EU AI Act, Regulation (EU) 2024/1689</a></li>
+</ul>
+
+<footer>Work sample by Glen Fernandes. Fictional organisation, written for a portfolio. Related: <a href="../supplier-security-assessment/">Supplier security assessment</a> &middot; <a href="../iso27001-internal-audit/">ISO 27001 internal audit pack</a></footer>
+</main>
+</body>
+</html>
