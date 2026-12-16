@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self';">
+<meta name="referrer" content="no-referrer">
+<title>ISO 27001 Internal Audit Pack (work sample) | Glen Fernandes</title>
+<meta name="description" content="A mock ISO/IEC 27001:2022 internal audit of a fictional SaaS company: audit plan, checklist with evidence, nonconformities and OFIs, and the audit report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/doc.css">
+</head>
+<body>
+<div class="topbar"><a href="../../#projects">&larr; Glen Fernandes &middot; Portfolio</a><div class="actions"><button class="btn" onclick="window.print()">Print / save as PDF</button></div></div>
+<main>
+<p class="kicker">GRC work sample &middot; ISO/IEC 27001 internal audit</p>
+<h1>ISO 27001 Internal Audit Pack</h1>
+<p class="lede">A complete mock internal audit of a small SaaS company's ISMS: the plan, the checklist with the evidence sampled, the findings written up as nonconformities and opportunities for improvement, and the report to management.</p>
+
+<div class="notice"><strong>Fictional scenario.</strong> Northwind Cloud Services is an invented company. It is the organisation from my <a href="https://github.com/gridtempest/website/tree/main/projects/isms-implementation">ISMS implementation project</a>, so this audit tests the documents built there. All people are referred to by role, and all evidence is invented to show audit technique.</div>
+
+<div class="table-wrap"><table class="meta">
+<tr><th>Audit reference</th><td>IA-2026-Q2</td></tr>
+<tr><th>Auditee</th><td>Northwind Cloud Services (fictional), ISMS as defined in scope statement v1.1</td></tr>
+<tr><th>Audit type</th><td>Internal audit, first party (ISO/IEC 27001:2022 Clause 9.2), Q2 thematic audit plus selected management system clauses</td></tr>
+<tr><th>Audit dates</th><td>9 and 10 June 2026 (remote and on site at HQ)</td></tr>
+<tr><th>Lead auditor</th><td>Glen Fernandes (portfolio exercise)</td></tr>
+<tr><th>Report issued</th><td>17 June 2026</td></tr>
+<tr><th>Audit guidance</th><td>ISO 19011:2018 Guidelines for auditing management systems</td></tr>
+</table></div>
+
+<nav class="toc no-print"><strong>Contents</strong><ol>
+<li><a href="#plan">Audit plan</a></li>
+<li><a href="#checklist">Audit checklist and results</a></li>
+<li><a href="#findings">Findings: nonconformities and OFIs</a></li>
+<li><a href="#report">Audit report</a></li>
+<li><a href="#notes">How I approached it</a></li>
+</ol></nav>
+
+<!-- ================= 1. PLAN ================= -->
+<h2 id="plan">1. Audit plan</h2>
+
+<h3>1.1 Objectives</h3>
+<ol>
+<li>Determine whether the ISMS conforms to ISO/IEC 27001:2022 and to Northwind's own policies for the clauses and controls in scope.</li>
+<li>Determine whether the selected controls are effectively implemented, by testing samples rather than relying on documents alone.</li>
+<li>Verify closure of corrective actions CA-01 and CA-02 raised in the Q1 2026 audit.</li>
+<li>Provide input to the July 2026 management review (Clause 9.3).</li>
+</ol>
+
+<h3>1.2 Scope</h3>
+<p>The Q2 programme theme is Annex A Theme 5 (organisational controls), plus a risk register and Statement of Applicability consistency check, as set out in the <a href="https://github.com/gridtempest/website/blob/main/projects/isms-implementation/documents/06-internal-audit-checklist.md">audit programme</a>. Selected for this audit, based on risk and on last audit's results:</p>
+<div class="table-wrap"><table>
+<tr><th>Area</th><th>In scope</th><th>Why selected</th></tr>
+<tr><td>Management system clauses</td><td>4.1, 4.2, 5.3, 6.1.2, 6.1.3, 6.2, 7.2, 7.5.3, 9.1, 10.2</td><td>Core ISMS processes; 4.1 and 4.2 because of the 2024 climate change amendment</td></tr>
+<tr><td>Annex A, Theme 5</td><td>A.5.10, A.5.15, A.5.18, A.5.19, A.5.22, A.5.24, A.5.26</td><td>Linked to High inherent risks R-04, R-08 and R-09</td></tr>
+<tr><td>Annex A, Theme 6</td><td>A.6.3</td><td>Policy objective of 100% training completion</td></tr>
+<tr><td>Follow-up</td><td>A.8.5 (CA-01), A.8.13 (CA-02)</td><td>Verify Q1 corrective actions are closed and effective</td></tr>
+</table></div>
+<p><strong>Out of scope:</strong> Annex A Themes 7 and 8 except the follow-ups above (covered in Q1 and Q3), and the AWS shared responsibility boundary (relies on AWS ISO/IEC 27001 certificate).</p>
+
+<h3>1.3 Criteria</h3>
+<ul>
+<li>ISO/IEC 27001:2022, including Amendment 1:2024 (climate action changes)</li>
+<li>Northwind Statement of Applicability v1.2, Information Security Policy v1.3, Access Control Policy v1.1, Supplier Security Standard v1.0, AI Acceptable Use Policy v1.0</li>
+<li>Applicable law as recorded in the legal register (UK GDPR, Data Protection Act 2018)</li>
+</ul>
+
+<h3>1.4 Audit team, auditees and independence</h3>
+<div class="table-wrap"><table>
+<tr><th>Role</th><th>Person</th><th>Notes</th></tr>
+<tr><td>Lead auditor</td><td>G. Fernandes</td><td>No operational responsibility for any area in scope</td></tr>
+<tr><td>Auditee</td><td>CEO (top management)</td><td>Clauses 5.3, 6.2, 9.1</td></tr>
+<tr><td>Auditee</td><td>Head of Security &amp; Compliance (ISMS manager)</td><td>Clauses 4, 6.1, 7.5, 10.2; A.5.19, A.5.22, A.5.24, A.5.26</td></tr>
+<tr><td>Auditee</td><td>People Ops Lead</td><td>Clause 7.2; A.5.18, A.6.3</td></tr>
+<tr><td>Auditee</td><td>Engineering Lead</td><td>A.5.15, A.8.5, A.8.13</td></tr>
+</table></div>
+<p><strong>Independence:</strong> the Head of Security &amp; Compliance normally coordinates audits but owns several processes in scope, so does not audit this time. This meets Clause 9.2.2(c), which requires auditors to be objective and impartial.</p>
+
+<h3>1.5 Schedule</h3>
+<div class="table-wrap"><table>
+<tr><th>Date and time</th><th>Activity</th><th>Who</th></tr>
+<tr><td>2 June</td><td>Plan issued; document request sent (policies, registers, logs)</td><td>Auditor</td></tr>
+<tr><td>3 to 8 June</td><td>Desk review of documented information</td><td>Auditor</td></tr>
+<tr><td>9 June, 09:30</td><td>Opening meeting: scope, method, timings, confidentiality</td><td>All auditees</td></tr>
+<tr><td>9 June, 10:00</td><td>Clauses 4.1, 4.2, 5.3, 6.2, 9.1 interview</td><td>CEO, Head of Security</td></tr>
+<tr><td>9 June, 11:30</td><td>Clauses 6.1.2, 6.1.3, 7.5.3, 10.2; risk register and SoA check</td><td>Head of Security</td></tr>
+<tr><td>9 June, 14:00</td><td>A.5.19, A.5.22 supplier management; A.5.24, A.5.26 incidents</td><td>Head of Security</td></tr>
+<tr><td>10 June, 09:30</td><td>Clause 7.2, A.6.3 training; A.5.18 leavers sample</td><td>People Ops Lead</td></tr>
+<tr><td>10 June, 11:00</td><td>A.5.15, follow-up A.8.5 and A.8.13 (live demonstration)</td><td>Engineering Lead</td></tr>
+<tr><td>10 June, 13:30</td><td>A.5.10 AI acceptable use: staff sample interviews (3 people)</td><td>Random staff</td></tr>
+<tr><td>10 June, 15:00</td><td>Auditor review and grading of findings</td><td>Auditor</td></tr>
+<tr><td>10 June, 16:00</td><td>Closing meeting: findings presented and agreed</td><td>All auditees</td></tr>
+<tr><td>17 June</td><td>Report issued</td><td>Auditor</td></tr>
+</table></div>
+
+<h3>1.6 Method and sampling</h3>
+<p>Evidence is gathered by interview, document review, observation and re-performance (for example, checking a leaver's account status in the identity provider live). Per the audit programme, at least three samples are tested per control, and 100% where the control treats a High or Critical risk and the population is small. Samples are chosen by the auditor, not the auditee. Findings are graded using the programme's classification: major nonconformity, minor nonconformity, observation, or opportunity for improvement (OFI).</p>
+
+<!-- ================= 2. CHECKLIST ================= -->
+<h2 id="checklist">2. Audit checklist and results</h2>
+<p>Result key: <span class="tag ok">C</span> conforms, <span class="tag bad">NC</span> nonconformity, <span class="tag info">OFI</span> opportunity for improvement, <span class="tag warn">OBS</span> observation.</p>
+<div class="table-wrap"><table>
+<tr><th>Ref</th><th>Requirement (summary)</th><th>Audit question</th><th>Evidence sampled</th><th>Result</th></tr>
+<tr><td>Cl. 4.1</td><td>Determine internal and external issues, including whether climate change is relevant (Amd 1:2024)</td><td>Has the organisation considered climate change, and recorded its conclusion?</td><td>Context and interested parties register v1.1 (reviewed Feb 2026); CEO interview</td><td><span class="tag info">OFI-01</span></td></tr>
+<tr><td>Cl. 4.2</td><td>Interested parties and their requirements</td><td>Are customer contractual security requirements captured?</td><td>Interested parties register; 3 sampled customer MSAs</td><td><span class="tag ok">C</span></td></tr>
+<tr><td>Cl. 5.3</td><td>Roles, responsibilities and authorities assigned and communicated</td><td>Are ISMS roles assigned, and do the people know them?</td><td>ISMS roles matrix; interviews with 3 role holders</td><td><span class="tag ok">C</span></td></tr>
+<tr><td>Cl. 6.1.2</td><td>Risk assessment performed per defined criteria</td><td>Were risks re-assessed at the planned interval using the methodology?</td><td>Risk register (11 risks), Q1 review record, methodology v1.0</td><td><span class="tag ok">C</span></td></tr>
+<tr><td>Cl. 6.1.3</td><td>Risk treatment plan and SoA consistent</td><td>Do SoA statuses match the risk treatment plan and reality?</td><td>SoA v1.2 vs register: 11 risks traced to 26 controls</td><td><span class="tag bad">NC-02</span></td></tr>
+<tr><td>Cl. 6.2</td><td>Information security objectives measurable and monitored</td><td>Are objectives measured and progress reviewed?</td><td>Policy objectives; Q1 metrics pack</td><td><span class="tag ok">C</span></td></tr>
+<tr><td>Cl. 7.2</td><td>Competence determined and evidenced</td><td>Is there evidence of competence for ISMS roles?</td><td>Training records for 4 role holders; auditor's own training record</td><td><span class="tag ok">C</span></td></tr>
+<tr><td>Cl. 7.5.3</td><td>Control of documented information (current versions available, changes controlled)</td><td>Is the version staff use the approved version?</td><td>Information Security Policy on intranet vs document register; 5 policies checked</td><td><span class="tag bad">NC-03</span></td></tr>
+<tr><td>Cl. 9.1</td><td>Monitoring, measurement, analysis and evaluation</td><td>Is it defined what is measured, how, when, and who analyses it?</td><td>Metrics pack Q1; KPI definitions</td><td><span class="tag info">OFI-03</span></td></tr>
+<tr><td>Cl. 10.2</td><td>Nonconformity and corrective action</td><td>Are NCs analysed for root cause and actions checked for effectiveness?</td><td>Corrective action log CA-01 to CA-03</td><td><span class="tag ok">C</span></td></tr>
+<tr><td>A.5.10</td><td>Acceptable use of information and assets (including AI tools)</td><td>Is the AI Acceptable Use Policy communicated and understood?</td><td>Policy POL-AI-01; acknowledgement records (38 of 38 staff); 3 staff interviews</td><td><span class="tag ok">C</span></td></tr>
+<tr><td>A.5.15</td><td>Access control rules established and reviewed</td><td>Are access reviews performed as the policy requires?</td><td>Q1 2026 access review sign-off for AWS, Google Workspace, GitHub</td><td><span class="tag ok">C</span></td></tr>
+<tr><td>A.5.18</td><td>Access rights removed on leaving</td><td>Was access removed by the end of the last working day for leavers?</td><td>All 6 leavers Jan to May 2026: HR leave date vs IdP deactivation log</td><td><span class="tag bad">NC-01</span></td></tr>
+<tr><td>A.5.19</td><td>Supplier security process defined</td><td>Is there a process to assess suppliers before onboarding, and is it used?</td><td>Supplier Security Standard v1.0 (Mar 2026); assessment SA-2026-003 (Larkspur)</td><td><span class="tag ok">C</span></td></tr>
+<tr><td>A.5.22</td><td>Supplier services monitored and reviewed</td><td>Have existing suppliers been reviewed, and are conditions tracked?</td><td>Supplier register (9 suppliers); condition tracker for SA-2026-003</td><td><span class="tag bad">NC-02</span></td></tr>
+<tr><td>A.5.24</td><td>Incident management planned, roles defined</td><td>Does the incident plan cover incidents at suppliers?</td><td>Incident response plan v1.0; tabletop exercise record (Mar 2026)</td><td><span class="tag info">OFI-02</span></td></tr>
+<tr><td>A.5.26</td><td>Response to incidents per documented procedure</td><td>Were incidents handled per the procedure?</td><td>Incident log: 3 of 3 incidents in 2026 (1 phishing, 2 lost devices)</td><td><span class="tag ok">C</span></td></tr>
+<tr><td>A.6.3</td><td>Awareness and training</td><td>Is the 100% annual training objective being met?</td><td>LMS completion report: 35 of 38 staff (92%)</td><td><span class="tag warn">OBS-01</span></td></tr>
+<tr><td>A.8.5 (CA-01)</td><td>Secure authentication: MFA for all accounts</td><td>Is the Q1 corrective action closed and effective?</td><td>IdP MFA report (all 41 accounts enrolled); provisioning script change PR; 2 new contractor accounts tested</td><td><span class="tag ok">C</span> Closed</td></tr>
+<tr><td>A.8.13 (CA-02)</td><td>Backups restore-tested</td><td>Is the Q1 major NC closed and effective?</td><td>Restore drill reports April and May 2026; drill in ops calendar to Q4</td><td><span class="tag ok">C</span> Closed</td></tr>
+</table></div>
+
+<!-- ================= 3. FINDINGS ================= -->
+<h2 id="findings">3. Findings: nonconformities and OFIs</h2>
+<p>Each nonconformity is written as requirement, evidence and statement, so the auditee can see exactly what was expected, what was found and why it falls short. All findings were presented and accepted at the closing meeting.</p>
+
+<div class="finding">
+<h4>NC-01 &middot; Minor nonconformity &middot; A.5.18 Access rights</h4>
+<dl>
+<dt>Requirement</dt><dd>Access Control Policy v1.1 section 6: &ldquo;All access for leavers is revoked by the end of their last working day.&rdquo; ISO/IEC 27001:2022 A.5.18 requires access rights to be removed in line with the topic-specific policy.</dd>
+<dt>Evidence</dt><dd>All 6 leavers between January and May 2026 were tested. For 4, SSO access was disabled on the last working day. For 2 (a contractor leaving 13 March and an employee leaving 30 April), SSO accounts stayed active for 3 and 6 calendar days. No logins occurred after leaving.</dd>
+<dt>Statement</dt><dd>Access was not removed in line with the policy for 2 of 6 sampled leavers.</dd>
+<dt>Why minor</dt><dd>The control exists and worked in most cases, and no misuse occurred. It is an isolated lapse rather than a breakdown, but it is linked to High inherent risk R-08.</dd>
+<dt>Auditee comment</dt><dd>Both cases were raised outside the HR system (one contractor, one leaver processed during annual leave cover), so the deactivation trigger never fired.</dd>
+</dl>
+</div>
+
+<div class="finding">
+<h4>NC-02 &middot; Minor nonconformity &middot; Clause 6.1.3 / A.5.22 Supplier review</h4>
+<dl>
+<dt>Requirement</dt><dd>Clause 8.3 requires the risk treatment plan to be implemented. The plan for R-04 commits to &ldquo;supplier security review before onboarding, annual re-review&rdquo; within 90 days. A.5.22 requires supplier services to be monitored and reviewed. Clause 6.1.3(d) requires the SoA to be accurate.</dd>
+<dt>Evidence</dt><dd>The supplier process was approved in March 2026 and used well for one new supplier (Larkspur, SA-2026-003). However, none of the 8 existing suppliers that hold customer data have been reviewed, and there is no schedule to do so. The R-04 target date passed in April without a recorded re-plan. The SoA still records A.5.22 as &ldquo;Planned&rdquo; while the risk register shows R-04 as treated.</dd>
+<dt>Statement</dt><dd>The risk treatment plan for R-04 has not been implemented for existing suppliers, and the SoA and risk register are inconsistent.</dd>
+<dt>Why minor</dt><dd>The process exists and works for new suppliers. The gap is coverage and tracking, not absence.</dd>
+</dl>
+</div>
+
+<div class="finding">
+<h4>NC-03 &middot; Minor nonconformity &middot; Clause 7.5.3 Control of documented information</h4>
+<dl>
+<dt>Requirement</dt><dd>Clause 7.5.3 requires documented information to be available where needed and protected from unintended use of obsolete versions.</dd>
+<dt>Evidence</dt><dd>5 policies were compared between the document register and the intranet. 4 matched. The Information Security Policy on the intranet is v1.2, while v1.3 was approved by the CEO on 12 February 2026. v1.3 changed the incident reporting deadline from 24 hours to 1 hour.</dd>
+<dt>Statement</dt><dd>An obsolete version of a top-level policy is the version available to staff.</dd>
+<dt>Why minor</dt><dd>One document affected. But it matters in practice: staff following v1.2 would report incidents later than required.</dd>
+</dl>
+</div>
+
+<div class="finding">
+<h4>OFI-01 &middot; Opportunity for improvement &middot; Clause 4.1 Climate change</h4>
+<p style="margin:0">The CEO confirmed that climate change was discussed at the February context review and judged not relevant to the ISMS, but the conclusion and reasoning are not written down. Amendment 1:2024 requires the organisation to determine whether climate change is a relevant issue. Recording the decision and reasoning (for example, reliance on AWS multi-region resilience for physical climate risks) in the context register would make this easy to show to an external auditor.</p>
+</div>
+
+<div class="finding">
+<h4>OFI-02 &middot; Opportunity for improvement &middot; A.5.24 Supplier incidents</h4>
+<p style="margin:0">The incident response plan covers internal incidents well, and the March tabletop was thorough. It has no section for incidents that start at a supplier. The new Larkspur contract includes a 24-hour breach notice, but the plan does not say who receives that notice or how the 72-hour ICO clock is tracked. Add a supplier incident scenario and contact list, and include one in the next tabletop.</p>
+</div>
+
+<div class="finding">
+<h4>OFI-03 &middot; Opportunity for improvement &middot; Clause 9.1 Metrics</h4>
+<p style="margin:0">The metrics pack reports 9 measures, but 4 have no target or threshold (for example, &ldquo;number of phishing reports&rdquo;), so it is hard to say whether results are good or bad. Defining a target and an owner for each would make the July management review more decisive.</p>
+</div>
+
+<div class="finding">
+<h4>OBS-01 &middot; Observation &middot; A.6.3 Training completion</h4>
+<p style="margin:0">Annual training completion is 92% (35 of 38) against an objective of 100%. The 3 outstanding are new starters still inside their 30-day completion window, so this is not a nonconformity today. Recheck at the Q3 audit.</p>
+</div>
+
+<!-- ================= 4. REPORT ================= -->
+<h2 id="report" class="page-break">4. Audit report</h2>
+<table class="meta"><tr><th>To</th><td>CEO; Head of Security &amp; Compliance; ISMS management review</td></tr><tr><th>From</th><td>G. Fernandes, Lead auditor</td></tr><tr><th>Date</th><td>17 June 2026</td></tr><tr><th>Reference</th><td>IA-2026-Q2</td></tr></table>
+
+<h3>4.1 Executive summary</h3>
+<div class="stats">
+<div class="stat"><div class="v">20</div><div class="l">Checklist items tested</div></div>
+<div class="stat"><div class="v">0</div><div class="l">Major nonconformities</div></div>
+<div class="stat"><div class="v" style="color:var(--warn)">3</div><div class="l">Minor nonconformities</div></div>
+<div class="stat"><div class="v">3 + 1</div><div class="l">OFIs + observation</div></div>
+</div>
+<p><strong>Conclusion:</strong> the ISMS conforms to ISO/IEC 27001:2022 for the areas audited and is generally effectively implemented. The three minor nonconformities are isolated lapses in processes that exist and mostly work. None indicates a breakdown of the management system. Both corrective actions from the Q1 audit, including the major nonconformity on backup restore testing, have been verified as <strong>closed and effective</strong>.</p>
+
+<h3>4.2 Strengths</h3>
+<ul>
+<li><strong>Corrective action works.</strong> Q1's major NC (no restore test) was fixed with root-cause thinking: restore drills are now scheduled, two have passed, and the calendar runs to year end.</li>
+<li><strong>Supplier assessment quality.</strong> The Larkspur assessment was proportionate and evidence-based, and it turned findings into contract conditions with owners and dates.</li>
+<li><strong>AI policy adoption.</strong> 100% of staff had acknowledged the AI Acceptable Use Policy within six weeks, and all three staff interviewed could explain which data may go into which tool.</li>
+<li><strong>Incident handling.</strong> All three 2026 incidents followed the procedure, with lessons learned recorded.</li>
+</ul>
+
+<h3>4.3 Findings summary</h3>
+<div class="table-wrap"><table>
+<tr><th>Ref</th><th>Grade</th><th>Area</th><th>Summary</th><th>Owner</th><th>Action due</th></tr>
+<tr><td>NC-01</td><td><span class="tag bad">Minor</span></td><td>A.5.18</td><td>2 of 6 leavers kept SSO access 3 and 6 days after leaving</td><td>People Ops Lead</td><td>8 Sep 2026</td></tr>
+<tr><td>NC-02</td><td><span class="tag bad">Minor</span></td><td>Cl. 6.1.3, 8.3, A.5.22</td><td>Existing suppliers not reviewed; R-04 treatment overdue; SoA inconsistent</td><td>Head of Security</td><td>8 Sep 2026</td></tr>
+<tr><td>NC-03</td><td><span class="tag bad">Minor</span></td><td>Cl. 7.5.3</td><td>Obsolete Information Security Policy published on intranet</td><td>Head of Security</td><td>24 Jun 2026</td></tr>
+<tr><td>OFI-01</td><td><span class="tag info">OFI</span></td><td>Cl. 4.1</td><td>Record the climate change decision and reasoning</td><td>CEO</td><td>Optional</td></tr>
+<tr><td>OFI-02</td><td><span class="tag info">OFI</span></td><td>A.5.24</td><td>Add supplier incidents to the plan and the next tabletop</td><td>Head of Security</td><td>Optional</td></tr>
+<tr><td>OFI-03</td><td><span class="tag info">OFI</span></td><td>Cl. 9.1</td><td>Set targets for the 4 metrics that have none</td><td>Head of Security</td><td>Optional</td></tr>
+<tr><td>OBS-01</td><td><span class="tag warn">Obs.</span></td><td>A.6.3</td><td>Training at 92%; recheck in Q3</td><td>People Ops Lead</td><td>Q3 audit</td></tr>
+</table></div>
+
+<h3>4.4 Required response</h3>
+<p>For each minor nonconformity, the owner records in the <a href="https://github.com/gridtempest/website/blob/main/projects/isms-implementation/documents/08-corrective-action-log.md">corrective action log</a> within 14 days: the <strong>correction</strong> (fix the instance), the <strong>root cause</strong>, and the <strong>corrective action</strong> (prevent recurrence), with completion within 90 days per the audit programme. NC-03 should be corrected within one week because it affects incident reporting. Suggested starting points, which are the owners' decision:</p>
+<ul>
+<li><strong>NC-01:</strong> the root cause looks like leavers processed outside the HR system. Consider making the HR system the only route for all leavers, including contractors, and adding a weekly IdP-versus-HR reconciliation.</li>
+<li><strong>NC-02:</strong> re-plan R-04 with a dated schedule to assess the 8 existing suppliers (Tier 1 first), and correct the SoA status for A.5.22.</li>
+<li><strong>NC-03:</strong> publish v1.3, withdraw v1.2, and check whether the intranet publishing step is part of the document approval workflow.</li>
+</ul>
+<p>Verification of all three is planned for the Q3 2026 audit. Findings are logged as CA-05 to CA-07.</p>
+
+<h3>4.5 Limitations</h3>
+<p>Audits are based on samples, so conformity of the samples does not guarantee conformity of the whole population. AWS controls were not tested directly; reliance was placed on the AWS ISO/IEC 27001 certificate, as recorded in the SoA.</p>
+
+<h3>4.6 Distribution and sign-off</h3>
+<div class="table-wrap"><table>
+<tr><th>Role</th><th>Name</th><th>Signed</th><th>Date</th></tr>
+<tr><td>Lead auditor</td><td>G. Fernandes</td><td>Issued</td><td>17 June 2026</td></tr>
+<tr><td>Auditee representative</td><td>Head of Security &amp; Compliance (fictional)</td><td>Findings accepted</td><td>18 June 2026</td></tr>
+<tr><td>Top management</td><td>CEO (fictional)</td><td>Received for management review</td><td>19 June 2026</td></tr>
+</table></div>
+
+<!-- ================= 5. NOTES ================= -->
+<h2 id="notes">5. How I approached it</h2>
+<ul>
+<li><strong>Risk-based scope.</strong> Controls were chosen because they treat High risks in the risk register or failed last time, not at random.</li>
+<li><strong>Testing, not just reading.</strong> Leavers were checked against the identity provider's log, and policy versions on the intranet were compared with the document register. Documents say what should happen; samples show what did.</li>
+<li><strong>Grading with reasons.</strong> Every finding says why it is minor rather than major, using the programme's definitions. No major NCs were raised because each control existed and mostly worked.</li>
+<li><strong>Follow-through.</strong> The audit closes the loop on the previous audit's corrective actions, which is what Clause 10.2 is for.</li>
+<li><strong>Connected work.</strong> The audit tests the <a href="../supplier-security-assessment/">supplier assessment</a> and the <a href="../ai-acceptable-use-policy/">AI acceptable use policy</a> from my other samples, as a real audit would test real documents.</li>
+</ul>
+
+<footer>Work sample by Glen Fernandes. Fictional organisation and evidence, written for a portfolio. Related: <a href="../supplier-security-assessment/">Supplier security assessment</a> &middot; <a href="../ai-acceptable-use-policy/">AI acceptable use policy</a></footer>
+</main>
+</body>
+</html>

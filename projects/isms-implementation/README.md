@@ -77,6 +77,20 @@ structure holds.
 - Nonconformity and corrective action tracking (clause 10.1) distinguishing
   correction, root cause, and corrective action
 
+## Related work samples (same fictional company)
+
+These take the ISMS above and put it to work, as a GRC analyst would in
+the months after implementation:
+
+- [Supplier security assessment](https://gridtempest.github.io/website/projects/supplier-security-assessment/):
+  a vendor security questionnaire and a scored assessment of a fictional
+  help desk supplier. Delivers the treatment for risk R-04 (A.5.19 to A.5.22).
+- [AI acceptable use policy](https://gridtempest.github.io/website/projects/ai-acceptable-use-policy/):
+  a one-page staff policy mapped to ISO/IEC 42001:2023.
+- [ISO 27001 internal audit pack](https://gridtempest.github.io/website/projects/iso27001-internal-audit/):
+  the Q2 2026 internal audit of this ISMS (plan, checklist, findings and
+  report). Its findings are logged in the corrective action log as CA-05 to CA-07.
+
 ## Next steps / extensions
 
 - Add a Stage 1 readiness self-assessment (gap analysis against clause 4–10
@@ -84,5 +98,3 @@ structure holds.
 - Wire the risk register and SoA into the
   [ISO 27001 Risk Assessment Tool](https://gridtempest.github.io/iso27001checkertool/)
   as importable JSON so the two projects share one data model
-- Add a supplier/third-party risk assessment questionnaire (expands on
-  A.5.19–A.5.22) with a scoring rubric for vendor onboarding
